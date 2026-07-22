@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The moat8 AI Maturity Index</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="wordmark">moat8</div>
+    <div class="topbar-right mono">AI MATURITY INDEX</div>
+  </header>
+
+  <div class="progress-track" id="progressTrack" hidden>
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Intro -->
+  <section class="screen active" id="screen-intro">
+    <div class="screen-inner narrow">
+      <div class="kicker mono">FREE ASSESSMENT · ABOUT 10 MINUTES</div>
+      <h1 class="display">How ready is your company for AI, really?</h1>
+      <p class="lede">26 questions. A score from 0 to 100 across five dimensions, your maturity level, and a personalized roadmap for the next 30, 90 and 180 days.</p>
+      <ul class="intro-points">
+        <li>Built for CEOs and executives. No question requires your CTO.</li>
+        <li>Includes Agentic Readiness: whether your company could support AI that acts, not just answers.</li>
+        <li>The roadmap is yours to keep, whether or not we ever talk.</li>
+      </ul>
+      <button class="btn btn-primary" id="btnStart">Start the assessment</button>
+      <p class="fineprint">Built on the MITRE AI Maturity Model skeleton, informed by ISO/IEC 42001 governance themes, and calibrated on real mid-market AI deployments.</p>
+    </div>
+  </section>
+
+  <!-- Capture -->
+  <section class="screen" id="screen-capture">
+    <div class="screen-inner narrow">
+      <div class="kicker mono">BEFORE WE START</div>
+      <h2 class="display-sm">A few details about your company</h2>
+      <form id="captureForm" novalidate>
+        <div class="field">
+          <label for="fEmail">Work email</label>
+          <input type="email" id="fEmail" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="fCompany">Company name</label>
+          <input type="text" id="fCompany" name="company" placeholder="Acme Inc." required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fIndustry">Industry</label>
+            <select id="fIndustry" name="industry" required></select>
+          </div>
+          <div class="field">
+            <label for="fSize">Company size</label>
+            <select id="fSize" name="size" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fRole">Your role</label>
+          <select id="fRole" name="role" required></select>
+        </div>
+        <p class="form-error" id="formError" hidden>Please fill in every field with a valid work email.</p>
+        <button class="btn btn-primary" type="submit">Begin</button>
+        <p class="fineprint">Your results appear on screen right away. Your answers stay with moat8: no spam, no list-selling, one follow-up at most.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="screen" id="screen-quiz">
+    <div class="screen-inner narrow">
+      <div class="quiz-meta">
+        <span class="mono" id="quizDimension"></span>
+        <span class="mono" id="quizCounter"></span>
+      </div>
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="options" id="optionsBox"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="btnBack">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" id="screen-results">
+    <div class="screen-inner wide">
+      <div class="kicker mono">YOUR RESULT</div>
+      <div class="results-grid">
+        <div class="results-main">
+          <div class="score-block">
+            <div class="score-number" id="scoreNumber">0</div>
+            <div class="score-scale mono">/ 100</div>
+          </div>
+          <div class="level-block">
+            <div class="level-act mono" id="levelAct"></div>
+            <h2 class="display-sm" id="levelName"></h2>
+            <p class="level-portrait" id="levelPortrait"></p>
+          </div>
+        </div>
+        <div class="results-side">
+          <div id="radarBox"></div>
+        </div>
+      </div>
+
+      <div class="dim-list" id="dimList"></div>
+
+      <div class="recs-block">
+        <h3 class="section-title">Where to start</h3>
+        <ol class="recs-list" id="recsList"></ol>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="btnPdf">Save your roadmap (PDF)</button>
+        <div class="cta-card">
+          <div class="cta-copy">
+            <h3>Walk through your profile with the people who built the Index</h3>
+            <p>A 30-minute debrief with a moat8 founder: what your score means, which gap to close first, and what a proof of concept on your weakest dimension would look like. No slides, no pitch.</p>
+          </div>
+          <a class="btn btn-outline" id="btnBook" href="#" target="_blank" rel="noopener">Book a 30-minute debrief</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Print-only report -->
+<div id="report" class="report" aria-hidden="true"></div>
+
+<script src="content.js"></script>
+<script src="roadmap-content.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
